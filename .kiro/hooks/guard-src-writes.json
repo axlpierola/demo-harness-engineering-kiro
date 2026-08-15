@@ -1,0 +1,13 @@
+{
+  "name": "Guard src/ Writes",
+  "version": "1.0.0",
+  "description": "Antes de escribir en src/ o tests/, recuerda al agente las convenciones y arquitectura. Sensor inferencial del harness.",
+  "when": {
+    "type": "preToolUse",
+    "toolTypes": ["write"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Antes de escribir código, verifica que tu cambio respeta docs/architecture.md (3 capas, sin deps externas, errores explícitos, inmutabilidad) y docs/conventions.md (PEP 8, comillas dobles, f-strings, tests con tempfile real). Si estás seguro de que cumple, procede. Si no, lee los docs primero."
+  }
+}

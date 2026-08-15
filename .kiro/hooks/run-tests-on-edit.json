@@ -1,0 +1,13 @@
+{
+  "name": "Run Tests on Edit",
+  "version": "1.0.0",
+  "description": "Tras editar archivos Python, corre los tests y muestra el resumen. Sensor computacional del harness.",
+  "when": {
+    "type": "fileEdited",
+    "patterns": ["src/*.py", "tests/*.py"]
+  },
+  "then": {
+    "type": "runCommand",
+    "command": "python3 -m unittest discover -s tests -q 2>&1 | tail -5"
+  }
+}

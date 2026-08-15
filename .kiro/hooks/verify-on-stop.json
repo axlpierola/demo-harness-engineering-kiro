@@ -1,0 +1,12 @@
+{
+  "name": "Verify on Agent Stop",
+  "version": "1.0.0",
+  "description": "Al finalizar una sesión del agente, fuerza una verificación completa con init.sh.",
+  "when": {
+    "type": "agentStop"
+  },
+  "then": {
+    "type": "runCommand",
+    "command": "./init.sh 2>&1 | tail -20"
+  }
+}
